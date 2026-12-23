@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstFlix - Choose Profile</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/profiles.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <figure>
+                    <img src="imgs/logoprov3.png" alt="Logo" />
+                </figure>
+            </a>
+        </div>
+    </div>
+</header>
+
+<div class="profiles-container">
+    <h1 class="profiles-title">Quem está assistindo?</h1>
+    
+    <div id="profiles" class="profiles-grid">
+    </div>
+    
+    <div class="profiles-buttons">
+        <button id="manageProfilesBtn" class="profile-btn manage-btn">
+            ⚙️ Gerir Perfis
+        </button>
+        <button id="addProfileBtn" class="profile-btn add-btn">
+            ➕ Adicionar Perfil
+        </button>
+    </div>
+</div>
+
+<script src="js/account/ACCOUNT.js"></script>
+<script src="js/account/PROFILE.js"></script>
+<script src="js/account/chooseProfile.js"></script>
+
+</body>
+</html>

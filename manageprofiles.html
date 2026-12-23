@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstFlix - Gerir Perfis</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/manageprofiles.css">
+</head>
+<body>
+
+<header>
+        <div class="navbar">
+
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+            </div>
+
+            <div class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="User" />
+                </figure>
+            </div>
+
+            <div id="profileMenu" class="profile-menu">
+                <div class="menu-arrow"></div>
+                <div class="menu-content"></div>
+            </div>
+        </div>
+    </header>
+
+
+<div class="manage-container">
+    <h1 class="manage-title">Gerir Perfis</h1>
+    
+    <div id="profilesList" class="profiles-list">
+    </div>
+    
+    <div class="manage-buttons">
+        <button id="backBtn" class="back-btn">← Voltar</button>
+    </div>
+</div>
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>Editar Perfil</h2>
+        <form id="editProfileForm">
+            <label for="editName">Nome:</label>
+            <input type="text" id="editName" required>
+            
+            <label for="editImageUrl">URL da Imagem:</label>
+            <input type="text" id="editImageUrl" required>
+            
+            <div class="modal-buttons">
+                <button type="button" id="cancelEditBtn" class="cancel-btn">Cancelar</button>
+                <button type="submit" class="save-btn">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/account/ACCOUNT.js"></script>
+<script src="js/account/PROFILE.js"></script>
+<script src="js/account/base.js"></script>
+<script src="js/account/manageprofiles.js"></script>
+
+</body>
+</html>

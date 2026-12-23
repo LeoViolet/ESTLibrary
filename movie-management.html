@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstFlix - Gestão de Filmes</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/gestao-filmes.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo">
+                    </figure>
+                </a>
+
+                <nav>
+                    <ul class="nav-links" id="tabs">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="movies.html">Filmes</a></li>
+                        <li><a href="favorites.html">Favoritos</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <a href="login.html" class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="Utilizador">
+                </figure>
+            </a>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="page-header">
+            <h1>Gestão de Filmes</h1>
+            <p>Editar ou eliminar filmes existentes na plataforma.</p>
+        </section>
+
+        <section class="table-section">
+            <table class="movies-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagem</th>
+                        <th>Título</th>
+                        <th>Género(s)</th>
+                        <th>Ano</th>
+                        <th>Classificação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="moviesTableBody">
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Editar Filme</h2>
+            <form id="movieForm">
+                <input type="hidden" id="movieId">
+                
+                <label for="title">Título:</label>
+                <input type="text" id="title" required>
+                
+                <label for="desc">Descrição:</label>
+                <textarea id="desc" rows="3" required></textarea>
+                
+                <label for="genre">Género(s):</label>
+                <div class="genre-selector">
+                    <select id="genreSelect">
+                        <option value="">Selecione um género...</option>
+                    </select>
+                    <button type="button" id="addGenreBtn" class="add-genre-btn">+</button>
+                </div>
+                <div id="selectedGenresList" class="selected-genres"></div>
+                
+                <label for="year">Ano de Lançamento:</label>
+                <input type="number" id="year" min="1900" max="2026" required>
+                
+                <label for="score">Classificação (0-10):</label>
+                <input type="number" id="score" min="0" max="10" step="0.1" required>
+                
+                <label for="imageUrl">URL da Imagem:</label>
+                <input type="url" id="imageUrl" required>
+                
+                <div class="modal-buttons">
+                    <button type="button" id="cancelBtn" class="cancel-btn">Cancelar</button>
+                    <button type="submit" class="save-btn">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/movie/GENRES.js"></script>
+    <script src="js/movie/MOVIE.js"></script>
+    <script src="js/movie/movieManagement.js"></script>
+
+</body>
+</html>

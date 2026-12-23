@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EstFlix - Home Page</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+
+                <nav>
+                    <ul class="nav-links" id="tabs">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="movies.html">Filmes</a></li>
+                        <li><a href="favorites.html">Favoritos</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="User" />
+                </figure>
+            </div>
+
+            <div id="profileMenu" class="profile-menu">
+                <div class="menu-arrow"></div>
+                <div class="menu-content"></div>
+            </div>
+        </div>
+    </header>
+
+<section class="hero" id="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <span class="tag">NOVIDADE</span>
+        <h1 id="hero-title">PLACEHOLDER</h1>
+        <div class="hero-buttons">
+            <button class="btn-info" id="info">Mais Informações</button>
+        </div>
+    </div>
+</section>
+
+<main>
+    <section class="movies-section">
+        <h2>Recentemente adicionados</h2>
+        <div class="movie-row" id="recently">
+            
+        </div>
+    </section>
+</main>
+
+<script src="js/account/ACCOUNT.js"></script>
+<script src="js/account/PROFILE.js"></script>
+<script src="js/movie/MOVIE.js"></script>
+<script src="js/account/base.js"></script>
+<script src="js/movie/indexmovies.js"></script>
+
+</body>
+</html>

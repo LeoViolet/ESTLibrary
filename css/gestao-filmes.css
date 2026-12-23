@@ -1,0 +1,372 @@
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Container principal */
+.container {
+    width: 90%;
+    max-width: 1300px;
+    margin: 40px auto;
+}
+
+/* Cabeçalho da página */
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 2.2rem;
+    color: #1f3b57;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Secção da tabela */
+.table-section {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+/* Tabela */
+.movies-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+/* Cabeçalho */
+.movies-table thead {
+    background-color: #95bfe1;
+    color: white;
+}
+
+.movies-table th {
+    text-align: left;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Corpo */
+.movies-table td {
+    padding: 15px;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 0.95rem;
+}
+
+/* Hover nas linhas */
+.movies-table tbody tr:hover {
+    background-color: #f2f7fc;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+    }
+
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+
+}
+/* Secção de adicionar género */
+.add-genre-section {
+    margin-bottom: 20px;
+}
+
+.add-genre-form {
+    display: flex;
+    gap: 10px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.add-genre-form input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.add-genre-form input:focus {
+    outline: none;
+    border-color: #95bfe1;
+    box-shadow: 0 0 5px rgba(149, 191, 225, 0.3);
+}
+
+.add-genre-btn {
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.add-genre-btn:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+/* Botões de ação na tabela */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.delete-genre-btn {
+    padding: 6px 15px;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.delete-genre-btn:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+}
+
+.delete-genre-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Mensagem de aviso */
+.warning-text {
+    color: #ff6b6b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.add-movie-btn:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+
+.movies-table td img {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.edit-btn, .delete-btn {
+    padding: 5px 12px;
+    margin: 0 3px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.edit-btn {
+    background-color: #95bfe1;
+    color: #1a1a1a;
+}
+
+.edit-btn:hover {
+    background-color: #789ab6;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+.genre-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.genre-selector select {
+    flex: 1;
+}
+
+.selected-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    min-height: 40px;
+}
+
+.genre-tag {
+    background-color: #95bfe1;
+    color: #1a1a1a;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.genre-tag .remove-genre {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.genre-tag .remove-genre:hover {
+    color: #dc3545;
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    resize: vertical;
+}
+@media (max-width: 768px) {
+    .add-genre-form {
+        flex-direction: column;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: #2a2a2a;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 14px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    animation: slideDown 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    color: white;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: white;
+}
+
+.modal-content label {
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.modal-content input, .modal-content select, .modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-size: 14px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.cancel-btn, .save-btn {
+    padding: 10px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cancel-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background-color: #5a6268;
+}
+
+.save-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.save-btn:hover {
+    background-color: #45a049;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

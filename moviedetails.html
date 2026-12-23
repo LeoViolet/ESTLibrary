@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstFlix - Detalhes do Filme</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/moviedetails.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+
+                <nav>
+                    <ul class="nav-links"id="tabs">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="movies.html">Filmes</a></li>
+                        <li><a href="favorites.html">Favoritos</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="User" />
+                </figure>
+            </div>
+
+            <div id="profileMenu" class="profile-menu">
+                <div class="menu-arrow"></div>
+                <div class="menu-content"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="movie-page">
+
+        <section class="movie-card">
+
+            <div class="movie-poster">
+                <img id="imgUrl" alt="Poster do Filme">
+            </div>
+
+            <div class="movie-info">
+
+                <h1 id="title" class="movie-title"></h1>
+
+                <div class="movie-meta">
+
+                    <div id="rating" class="rating">
+                        
+                    </div>
+
+                    <div id="year" class="release-year">
+                        
+                    </div>
+
+                </div>
+
+                <div id="genres" class="genres">
+                    
+                </div>
+
+                <div id="desc" class="description">
+                    <h2>Descrição</h2>
+                </div>
+
+                <div class="movie-actions">
+                    <button id="favoriteBtn" class="btn-favorite">❤️ Favoritar</button>
+                    <button id="watchBtn" class="btn-watch">▶️ Assistir</button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+<script src="js/movie/GENRES.js"></script>
+<script src="js/movie/MOVIE.js"></script>
+<script src="js/account/base.js"></script>
+<script src="js/movie/movieDetails.js"></script>
+</html>

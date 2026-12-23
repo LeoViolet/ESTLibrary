@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstFlix - Gestão de Géneros</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/gestao-filmes.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+
+                <nav>
+                    <ul class="nav-links" id="tabs">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="movies.html">Filmes</a></li>
+                        <li><a href="favorites.html">Favoritos</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="User" />
+                </figure>
+            </div>
+
+            <div id="profileMenu" class="profile-menu">
+                <div class="menu-arrow"></div>
+                <div class="menu-content"></div>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="page-header">
+            <h1>Gestão de Gêneros</h1>
+            <p>Lista de gêneros existentes na plataforma.</p>
+        </section>
+
+        <section class="add-genre-section">
+            <div class="add-genre-form">
+                <input type="text" id="newGenreName" placeholder="Nome do novo género..." maxlength="30">
+                <button id="addGenreBtn" class="add-genre-btn">+ Adicionar Género</button>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <table class="movies-table">
+                <thead>
+                    <tr>
+                        <th>Identificador (Id)</th>
+                        <th>Nome</th>
+                        <th>Quantidade de Filmes associados</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+<script src="js/movie/GENRES.js"></script>
+<script src="js/account/base.js"></script>
+<script src="js/movie/MOVIE.js"></script>
+<script src="js/movie/genreManagement.js"></script> 
+
+</body>
+</html>

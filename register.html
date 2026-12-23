@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+    <head>
+        <title>EstFlix - Register</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/form.css">
+    </head>    
+    <body>
+        <header>
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+            </div>
+        </header>
+        <form id="Register">
+            <label for="user">Nome de Utilizador:</label>
+            <input type="text" name="user" id="user" placeholder="Username" required>
+
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" placeholder="Email" required>
+
+            <label for="pass">Password:</label>
+            <input type="password" name="pass" id="pass" placeholder="Password" required>
+
+            <label for="repeatpass">Repetir Password:</label>
+            <input type="password" name="repeatpass" id="repeatpass" placeholder="Repetir Password" required>
+
+            <button type="submit">Registar</button>
+
+            <label align="center">Ja tem uma conta? Faça <a href="login.html">login</a></label>
+        </form>
+        <script src="js/account/ACCOUNT.js"></script>
+        <script src="js/account/PROFILE.js"></script>
+        <script src="js/account/registerAccount.js"></script>
+    </body>

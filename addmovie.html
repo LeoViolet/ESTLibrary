@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+    <head>
+        <title>EstFlix - Register</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/form.css">
+    </head>    
+    <body>
+        <header>
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+            </div>
+        </header>
+        
+        <form id="movieForm">
+            <label for="movieName">Nome do Filme:</label>
+            <input type="text" name="movieName" id="movieName" required>
+
+            <label for="desc">Descrição do Filme:</label>
+            <input type="text" name="desc" id="desc" required>
+            
+            <label for="genre">Género(s):</label>
+            <div class="genre-selector">
+                <select id="genreSelect">
+                    <option value="">Selecione um género...</option>
+                </select>
+            </div>
+
+            <div id="selectedGenresList" class="selected-genres"></div>
+            <input type="hidden" id="genresArray" value="[]">
+
+            <label for="release">Ano de Lançamento:</label>
+            <input type="number" name="release" id="release" required>
+
+            <label for="rating">Classificação</label>
+            <input type="number" name="rating" id="rating" required>
+
+            <label for="image">Imagem do Filme:</label>
+            <input type="url" name="image" id="image" required>
+
+            <button type="submit">Adicionar Filme</button>
+        </form>
+        <script src="js/movie/GENRES.js"></script>
+        <script src="js/movie/MOVIE.js"></script>
+        <script src="js/movie/registerMovie.js"></script>
+    </body>
