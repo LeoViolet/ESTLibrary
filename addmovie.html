@@ -1,6 +1,6 @@
 <!DOCTYPE html>
     <head>
-        <title>EstFlix - Register</title>
+        <title>ESTLibrary - Register</title>
         <link rel="stylesheet" href="css/base.css">
         <link rel="stylesheet" href="css/form.css">
     </head>    
@@ -16,11 +16,11 @@
         </header>
         
         <form id="movieForm">
-            <label for="movieName">Nome do Filme:</label>
-            <input type="text" name="movieName" id="movieName" required>
+            <label for="bookTitle">Título do Livro:</label>
+            <input type="text" name="bookTitle" id="bookTitle" required>
 
-            <label for="desc">Descrição do Filme:</label>
-            <input type="text" name="desc" id="desc" required>
+            <label for="isbn">ISBN:</label>
+            <input type="number" name="isbn" id="isbn" required>
             
             <label for="genre">Género(s):</label>
             <div class="genre-selector">
@@ -32,14 +32,17 @@
             <div id="selectedGenresList" class="selected-genres"></div>
             <input type="hidden" id="genresArray" value="[]">
 
-            <label for="release">Ano de Lançamento:</label>
-            <input type="number" name="release" id="release" required>
+            <label for="publication">Ano de Publicação:</label>
+            <input type="number" name="publication" id="publication" required>
 
-            <label for="rating">Classificação</label>
-            <input type="number" name="rating" id="rating" required>
+            <label for="sinopsys">Sinopse:</label>
+            <input type="text" name="sinopsys" id="sinopsys" required>
 
-            <label for="image">Imagem do Filme:</label>
-            <input type="url" name="image" id="image" required>
+            <label for="pageNum">Número de Páginas:</label>
+            <input type="number" name="pageNum" id="pageNum" required>
+
+            <label for="cover">Capa do Libro:</label>
+            <input type="url" name="cover" id="cover" required>
 
             <button type="submit">Adicionar Filme</button>
         </form>

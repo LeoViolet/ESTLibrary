@@ -6,7 +6,7 @@
 }
 
 header {
-  background-color: #95bfe1;
+  background-color: #e1cf95;
   color: white;
   padding: 0rem 2rem;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -190,11 +190,11 @@ hr {
 
 
 .menu-item.guest-highlight {
-    background-color: #95bfe1;
+    background-color: #e1c695;
     color: #1a1a1a;
 }
 
 .menu-item.guest-highlight:hover {
-    background-color: #789ab6;
+    background-color: #b6ad78;
     color: white;
 }

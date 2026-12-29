@@ -70,12 +70,12 @@
 }
 
 .edit-btn {
-    background-color: #95bfe1;
+    background-color: #e1e095;
     color: #1a1a1a;
 }
 
 .edit-btn:hover {
-    background-color: #789ab6;
+    background-color: #b69d78;
     transform: scale(1.05);
 }
 
@@ -108,7 +108,7 @@
 }
 
 .back-btn:hover {
-    background-color: #95bfe1;
+    background-color: #e1dc95;
     color: #1a1a1a;
     transform: translateY(-2px);
 }

@@ -44,7 +44,7 @@ body {
 
 /* Cabeçalho */
 .movies-table thead {
-    background-color: #95bfe1;
+    background-color: #e1d395;
     color: white;
 }
 
@@ -104,7 +104,7 @@ body {
 
 .add-genre-form input:focus {
     outline: none;
-    border-color: #95bfe1;
+    border-color: #e1dc95;
     box-shadow: 0 0 5px rgba(149, 191, 225, 0.3);
 }
 
@@ -183,12 +183,12 @@ body {
 }
 
 .edit-btn {
-    background-color: #95bfe1;
+    background-color: #e1d995;
     color: #1a1a1a;
 }
 
 .edit-btn:hover {
-    background-color: #789ab6;
+    background-color: #b68c78;
 }
 
 .delete-btn {
@@ -219,7 +219,7 @@ body {
 }
 
 .genre-tag {
-    background-color: #95bfe1;
+    background-color: #e1d995;
     color: #1a1a1a;
     padding: 4px 10px;
     border-radius: 15px;
