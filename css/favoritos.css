@@ -40,39 +40,39 @@ body {
     gap: 2rem;
 }
 
-.movie-card {
+.book-card {
     background-color: #1a2530;
     border-radius: 14px;
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.movie-card:hover {
+.book-card:hover {
     transform: translateY(-8px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.5);
 }
 
-.movie-card img {
+.book-card img {
     width: 100%;
     height: 350px;
     object-fit: cover;
 }
 
-.movie-info {
+.book-info {
     padding: 1.2rem;
 }
 
-.movie-info h3 {
+.book-info h3 {
     margin-bottom: 0.4rem;
     font-size: 1.2rem;
 }
 
-.movie-info p {
+.book-info p {
     color: #b8b8b8;
     margin-bottom: 1rem;
 }
 
-.movie-info button {
+.book-info button {
     width: 100%;
     padding: 0.9rem;
     border: none;
@@ -85,7 +85,7 @@ body {
     transition: 0.3s ease;
 }
 
-.movie-info button:hover {
+.book-info button:hover {
     background-color: white;
 }
 
@@ -97,7 +97,7 @@ body {
         font-size: 3rem;
     }
 
-    .movie-card img {
+    .book-card img {
         height: 300px;
     }
 
@@ -221,7 +221,7 @@ body {
     transform: translateY(-2px);
 }
 
-.movie-buttons {
+.book-buttons {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;

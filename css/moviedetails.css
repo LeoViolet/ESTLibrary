@@ -5,14 +5,14 @@ body {
 }
 
 /* Área principal */
-.movie-page {
+.book-page {
     display: flex;
     justify-content: center;
     padding: 3rem 2rem;
 }
 
 /* Card do filme */
-.movie-card {
+.book-card {
     display: flex;
     gap: 3rem;
 
@@ -28,7 +28,7 @@ body {
 }
 
 /* Poster */
-.movie-poster img {
+.book-poster img {
     width: 320px;
     border-radius: 15px;
     object-fit: cover;
@@ -37,7 +37,7 @@ body {
 }
 
 /* Informação */
-.movie-info {
+.book-info {
     flex: 1;
 
     display: flex;
@@ -46,13 +46,13 @@ body {
 }
 
 /* Título */
-.movie-title {
+.book-title {
     font-size: 3rem;
     color: #95bfe1;
 }
 
 /* Meta */
-.movie-meta {
+.book-meta {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -120,7 +120,7 @@ body {
 }
 
 /* Botões de ação */
-.movie-actions {
+.book-actions {
     display: flex;
     gap: 20px;
     margin-top: 20px;
@@ -180,31 +180,31 @@ body {
 /* Responsivo */
 @media (max-width: 900px) {
 
-    .movie-card {
+    .book-card {
         flex-direction: column;
         align-items: center;
     }
 
-    .movie-poster img {
+    .book-poster img {
         width: 100%;
         max-width: 350px;
     }
 
-    .movie-info {
+    .book-info {
         width: 100%;
     }
 
-    .movie-title {
+    .book-title {
         text-align: center;
         font-size: 2rem;
     }
 
-    .movie-meta,
+    .book-meta,
     .genres {
         justify-content: center;
     }
 
-    .movie-actions {
+    .book-actions {
         justify-content: center;
         flex-wrap: wrap;
     }
@@ -216,19 +216,19 @@ body {
 }
 
 @media (max-width: 480px) {
-    .movie-page {
+    .book-page {
         padding: 1rem;
     }
 
-    .movie-card {
+    .book-card {
         padding: 1rem;
     }
 
-    .movie-title {
+    .book-title {
         font-size: 1.5rem;
     }
 
-    .movie-actions {
+    .book-actions {
         gap: 10px;
     }
 
