@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ESTFlix - Minha Lista</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/favoritos.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+
+                <nav>
+                    <ul class="nav-links" id="tabs">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="movies.html">Filmes</a></li>
+                        <li><a href="favorites.html">Favoritos</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="User" />
+                </figure>
+            </div>
+
+            <div id="profileMenu" class="profile-menu">
+                <div class="menu-arrow"></div>
+                <div class="menu-content"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="favorites-hero">
+        <div class="hero-content">
+            <h1>MINHA LISTA</h1>
+            <p>Todos os filmes guardados por ti para veres mais tarde.</p>
+        </div>
+    </section>
+
+    <main class="favorites-container">
+        <section class="favorites-grid" id="favoritesGrid">
+            <div class="no-favorites" style="display: none; text-align: center; grid-column: 1/-1; padding: 4rem;">
+                <h2>Nenhum filme favorito ainda</h2>
+                <p>Adicione filmes aos favoritos na página de detalhes do filme!</p>
+                <a href="movies.html" class="btn-browse">Explorar Filmes</a>
+            </div>
+        </section>
+    </main>
+
+</body>
+<script src="js/movie/GENRES.js"></script>
+<script src="js/movie/MOVIE.js"></script>
+<script src="js/account/ACCOUNT.js"></script>
+<script src="js/account/PROFILE.js"></script>
+<script src="js/account/base.js"></script>
+<script src="js/account/favorites.js"></script>
+</html>

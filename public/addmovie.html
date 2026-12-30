@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+    <head>
+        <title>EstFlix - Register</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/form.css">
+    </head>    
+    <body>
+<header>
+        <div class="navbar">
+
+            <div class="nav-left">
+
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+
+                <nav>
+                    <ul class="nav-links" id="tabs">
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="movies.html">Filmes</a></li>
+                        <li><a href="favorites.html">Favoritos</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+
+            <div class="user">
+                <figure>
+                    <img id="usrPfp" src="imgs/guest.png" alt="User" />
+                </figure>
+            </div>
+
+            <div id="profileMenu" class="profile-menu">
+                <div class="menu-arrow"></div>
+                <div class="menu-content"></div>
+            </div>
+        </div>
+    </header>
+        
+        <form id="movieForm">
+            <label for="movieName">Nome do Filme:</label>
+            <input type="text" name="movieName" id="movieName" required>
+
+            <label for="desc">Descrição do Filme:</label>
+            <input type="text" name="desc" id="desc" required>
+            
+            <label for="genre">Género(s):</label>
+            <div class="genre-selector">
+                <select id="genreSelect">
+                    <option value="">Selecione um género...</option>
+                </select>
+            </div>
+
+            <div id="selectedGenresList" class="selected-genres"></div>
+            <input type="hidden" id="genresArray" value="[]">
+
+            <label for="release">Ano de Lançamento:</label>
+            <input type="number" name="release" id="release" required>
+
+            <label for="rating">Classificação</label>
+            <input type="number" name="rating" id="rating" required>
+
+            <label for="image">Imagem do Filme:</label>
+            <input type="url" name="image" id="image" required>
+
+            <button type="submit">Adicionar Filme</button>
+        </form>
+
+        <script src="js/account/base.js"></script>
+        <script src="js/movie/GENRES.js"></script>
+        <script src="js/movie/MOVIE.js"></script>
+        <script src="js/movie/registerMovie.js"></script>
+    </body>

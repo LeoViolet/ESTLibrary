@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+    <head>
+        <title>EstFlix - Register</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/form.css">
+    </head>    
+    <body>
+        <header>
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <figure>
+                        <img src="imgs/logoprov3.png" alt="Logo" />
+                    </figure>
+                </a>
+            </div>
+        </header>
+        <form id="profileF">
+            <label for="pname">Nome do perfil:</label>
+            <input type="text" name="pname" id="pname" placeholder="Profile Name" required>
+
+            <label for="profile">Imagem de Perfil:</label>
+            <input type="url" name="profile" id="profile" placeholder="URL da Imagem" required>
+
+            <button type="submit">Registar novo Perfil</button>
+
+            <label align="center"><a href="chooseprofile.html">Escolher perfil</a></label>
+        </form>
+        <script src="js/account/ACCOUNT.js"></script>
+        <script src="js/account/PROFILE.js"></script>
+        <script src="js/account/addprofile.js"></script>
+    </body>

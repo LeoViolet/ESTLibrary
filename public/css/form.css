@@ -1,0 +1,125 @@
+form {
+    width: 100%;
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: #8d8d8d73;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+form label {
+    color: #000000;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+form input {
+    padding: 12px 14px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: rgb(0, 0, 0);
+    font-size: 15px;
+    transition: all 0.2s ease;
+}
+
+
+form input::placeholder {
+    color: #999;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #75b6ca;
+    box-shadow: 0 0 8px rgba(135, 215, 240, 0.5);
+}
+
+form button {
+    margin-top: 18px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #95bfe1;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+
+form button:hover {
+    background-color: #789ab6;
+    transform: translateY(-2px);
+}
+
+
+form button:active {
+    transform: translateY(0);
+}
+
+.genre-selector {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.genre-selector select {
+    flex: 1;
+}
+
+.add-genre-btn {
+    margin-top: 0 !important;
+    padding: 12px 20px !important;
+    background-color: #4CAF50 !important;
+    white-space: nowrap;
+}
+
+.add-genre-btn:hover {
+    background-color: #45a049 !important;
+}
+
+.selected-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    min-height: 40px;
+}
+
+.genre-tag {
+    background-color: #95bfe1;
+    color: #1a1a1a;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.genre-tag .remove-genre {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    color: #666;
+}
+
+.genre-tag .remove-genre:hover {
+    color: #ff0000;
+}
+
+@media (max-width: 500px) {
+    form {
+        margin: 30px 15px;
+        padding: 25px;
+    }
+}
