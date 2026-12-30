@@ -1,11 +1,11 @@
-let movieForm;
+let bookForm;
 let selectedGenres = [];
 
 document.addEventListener('DOMContentLoaded', () => {
     populateGenres();  
     loadFromLocalStorage();
-    movieForm = document.getElementById('movieForm');
-    movieForm.addEventListener('submit', handleSubmit);
+    bookForm = document.getElementById('bookForm');
+    bookForm.addEventListener('submit', handleSubmit);
 
     const genreSelect = document.getElementById('genreSelect');
     
@@ -128,7 +128,7 @@ function updateGenresList() {
 function handleSubmit(event) {
     event.preventDefault();
     
-    const title = document.getElementById('movieName').value.trim();
+    const title = document.getElementById('bookName').value.trim();
     const desc = document.getElementById('desc').value.trim();
     
     if (selectedGenres.length === 0) {
@@ -141,11 +141,11 @@ function handleSubmit(event) {
     const imageUrl = document.getElementById('image').value.trim();
     
     try {
-        const newMovie = new Movie(title, desc, selectedGenres, year, score, imageUrl);
+        const newbook = new book(title, desc, selectedGenres, year, score, imageUrl);
         saveToLocalStorage();
         alert(`✅ Filme "${title}" adicionado com ${selectedGenres.length} género(s)!`);
         
-        movieForm.reset();
+        bookForm.reset();
         selectedGenres = [];
         updateGenresList();
         document.getElementById('genresArray').value = '[]';
@@ -158,24 +158,24 @@ function handleSubmit(event) {
 }
 
 function saveToLocalStorage() {
-    localStorage.setItem('movieList', JSON.stringify(Movie.movieList));
+    localStorage.setItem('bookList', JSON.stringify(book.bookList));
     console.log('✅ Filmes salvos no localStorage!');
 }
     
 function loadFromLocalStorage() {
-    const savedMovies = localStorage.getItem('movieList');
-    if (savedMovies) {
-        const moviesData = JSON.parse(savedMovies);
+    const savedbooks = localStorage.getItem('bookList');
+    if (savedbooks) {
+        const booksData = JSON.parse(savedbooks);
         
-        Movie.movieList = moviesData.map(data => {
-            const movie = new Movie(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
-            movie.id = data.id;
-            return movie;
+        book.bookList = booksData.map(data => {
+            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            book.id = data.id;
+            return book;
         });
         
-        if (Movie.movieList.length > 0) {
-            const maxId = Math.max(...Movie.movieList.map(m => m.id));
-            Movie.counter = maxId + 1;
+        if (book.bookList.length > 0) {
+            const maxId = Math.max(...book.bookList.map(m => m.id));
+            book.counter = maxId + 1;
         }
         
         console.log('✅ Filmes carregados do localStorage!');

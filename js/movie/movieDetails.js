@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
     
     const urlParams = new URLSearchParams(window.location.search);
-    const movieId = urlParams.get('id');  
+    const bookId = urlParams.get('id');  
     loadFromLocalStorage();
-    const movie = getMovie(movieId);
+    const book = getbook(bookId);
     
-    if (movie) {
+    if (book) {
         let img = document.getElementById('imgUrl');
         let title = document.getElementById('title');
         let rating = document.getElementById('rating');
@@ -13,18 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
         let desc = document.getElementById('desc');
         let genresContainer = document.getElementById('genres');
         
-        img.src = movie.imageUrl;
-        title.textContent = movie.title;
-        rating.textContent = movie.score + "/10";
-        year.textContent = movie.year;
+        img.src = book.imageUrl;
+        title.textContent = book.title;
+        rating.textContent = book.score + "/10";
+        year.textContent = book.year;
         
         if (desc) {
-            desc.innerHTML = '<h2>Descrição</h2><p>' + movie.desc + '</p>';
+            desc.innerHTML = '<h2>Descrição</h2><p>' + book.desc + '</p>';
         }
         
-        if (genresContainer && movie.genre && Array.isArray(movie.genre)) {
+        if (genresContainer && book.genre && Array.isArray(book.genre)) {
             genresContainer.innerHTML = '';
-            movie.genre.forEach(genre => {
+            book.genre.forEach(genre => {
                 const genreSpan = document.createElement('span');
                 genreSpan.textContent = genre;
                 genresContainer.appendChild(genreSpan);
@@ -35,17 +35,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const watchBtn = document.getElementById('watchBtn');
         
         if (favoriteBtn) {
-            updateFavoriteButton(movie.id, favoriteBtn);
+            updateFavoriteButton(book.id, favoriteBtn);
             
             favoriteBtn.addEventListener('click', () => {
-                toggleFavorite(movie);
-                updateFavoriteButton(movie.id, favoriteBtn);
+                toggleFavorite(book);
+                updateFavoriteButton(book.id, favoriteBtn);
             });
         }
         
         if (watchBtn) {
             watchBtn.addEventListener('click', () => {
-                addToHistory(movie);
+                addToHistory(book);
             });
         }
     }
@@ -98,7 +98,7 @@ function saveCurrentProfile(profile) {
     }
 }
 
-function toggleFavorite(movie) {
+function toggleFavorite(book) {
     const profile = getCurrentProfile();
     
     if (!profile) {
@@ -111,16 +111,16 @@ function toggleFavorite(movie) {
         profile.favorites = [];
     }
     
-    const index = profile.favorites.findIndex(fav => fav.id === movie.id);
+    const index = profile.favorites.findIndex(fav => fav.id === book.id);
     
     if (index === -1) {
         profile.favorites.push({
-            id: movie.id,
-            title: movie.title,
-            imageUrl: movie.imageUrl,
-            score: movie.score,
-            year: movie.year,
-            genre: movie.genre
+            id: book.id,
+            title: book.title,
+            imageUrl: book.imageUrl,
+            score: book.score,
+            year: book.year,
+            genre: book.genre
         });
         alert('✅ Filme adicionado aos favoritos!');
     } else {
@@ -131,7 +131,7 @@ function toggleFavorite(movie) {
     saveCurrentProfile(profile);
 }
 
-function updateFavoriteButton(movieId, button) {
+function updateFavoriteButton(bookId, button) {
     const profile = getCurrentProfile();
     
     if (!profile || !profile.favorites) {
@@ -139,7 +139,7 @@ function updateFavoriteButton(movieId, button) {
         return;
     }
     
-    const isFavorite = profile.favorites.some(fav => fav.id === movieId);
+    const isFavorite = profile.favorites.some(fav => fav.id === bookId);
     
     if (isFavorite) {
         button.textContent = '⭐ Favoritado';
@@ -150,7 +150,7 @@ function updateFavoriteButton(movieId, button) {
     }
 }
 
-function addToHistory(movie) {
+function addToHistory(book) {
     const profile = getCurrentProfile();
     
     if (!profile) {
@@ -163,16 +163,16 @@ function addToHistory(movie) {
         profile.history = [];
     }
     
-    const existingIndex = profile.history.findIndex(hist => hist.id === movie.id);
+    const existingIndex = profile.history.findIndex(hist => hist.id === book.id);
     
     if (existingIndex !== -1) {
         profile.history.splice(existingIndex, 1);
     }
     
     profile.history.unshift({
-        id: movie.id,
-        title: movie.title,
-        imageUrl: movie.imageUrl,
+        id: book.id,
+        title: book.title,
+        imageUrl: book.imageUrl,
         watchedAt: new Date().toISOString()
     });
     
@@ -185,28 +185,28 @@ function addToHistory(movie) {
 }
 
 function loadFromLocalStorage() {
-    const savedMovies = localStorage.getItem('movieList');
-    if (savedMovies) {
-        const moviesData = JSON.parse(savedMovies);
-        Movie.movieList = moviesData.map(data => {
-            const movie = new Movie(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
-            movie.id = data.id;
-            return movie;
+    const savedbooks = localStorage.getItem('bookList');
+    if (savedbooks) {
+        const booksData = JSON.parse(savedbooks);
+        book.bookList = booksData.map(data => {
+            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            book.id = data.id;
+            return book;
         });
-        if (Movie.movieList.length > 0) {
-            const maxId = Math.max(...Movie.movieList.map(m => m.id));
-            Movie.counter = maxId + 1;
+        if (book.bookList.length > 0) {
+            const maxId = Math.max(...book.bookList.map(m => m.id));
+            book.counter = maxId + 1;
         }
         console.log('Filmes carregados do localStorage');
     }
 }
 
-function getMovie(id){
-    const movie = Movie.movieList.find(mv => mv.id == id);
+function getbook(id){
+    const book = book.bookList.find(mv => mv.id == id);
     
-    if (movie) {
-        console.log('Filme encontrado:', movie);
-        return movie;
+    if (book) {
+        console.log('Filme encontrado:', book);
+        return book;
     } else {
         alert("Filme não existe");
         return null;

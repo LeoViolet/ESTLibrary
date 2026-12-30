@@ -4,13 +4,13 @@ let currentEditId = null;
 document.addEventListener('DOMContentLoaded', () => {
     loadFromLocalStorage();
     loadGenresFromLocalStorage();
-    displayMovies();
+    displaybooks();
     setupEventListeners();
     updateProfileImage();
 });
 
 function setupEventListeners() {
-    const modal = document.getElementById('movieModal');
+    const modal = document.getElementById('bookModal');
     const closeBtn = document.querySelector('.close-modal');
     const cancelBtn = document.getElementById('cancelBtn');
     
@@ -25,8 +25,8 @@ function setupEventListeners() {
     const addGenreBtn = document.getElementById('addGenreBtn');
     if (addGenreBtn) addGenreBtn.addEventListener('click', addGenre);
     
-    const movieForm = document.getElementById('movieForm');
-    if (movieForm) movieForm.addEventListener('submit', handleEditSubmit);
+    const bookForm = document.getElementById('bookForm');
+    if (bookForm) bookForm.addEventListener('submit', handleEditSubmit);
     
     const genreSelect = document.getElementById('genreSelect');
     if (genreSelect) {
@@ -36,8 +36,8 @@ function setupEventListeners() {
     }
 }
 
-function displayMovies() {
-    const tbody = document.getElementById('moviesTableBody');
+function displaybooks() {
+    const tbody = document.getElementById('booksTableBody');
     if (!tbody) return;
     
     // Clear the tbody properly
@@ -45,7 +45,7 @@ function displayMovies() {
         tbody.removeChild(tbody.firstChild);
     }
     
-    if (Movie.movieList.length === 0) {
+    if (book.bookList.length === 0) {
         const emptyRow = document.createElement('tr');
         const emptyCell = document.createElement('td');
         emptyCell.colSpan = 7;
@@ -56,42 +56,42 @@ function displayMovies() {
         return;
     }
     
-    Movie.movieList.forEach(movie => {
+    book.bookList.forEach(book => {
         const row = document.createElement('tr');
         
         const idCell = document.createElement('td');
-        idCell.textContent = movie.id;
+        idCell.textContent = book.id;
         row.appendChild(idCell);
         
         const imgCell = document.createElement('td');
         const img = document.createElement('img');
-        img.src = movie.imageUrl;
-        img.alt = movie.title;
+        img.src = book.imageUrl;
+        img.alt = book.title;
         img.onerror = function() { this.src = 'imgs/placeholder.jpg'; };
         imgCell.appendChild(img);
         row.appendChild(imgCell);
         
         const titleCell = document.createElement('td');
         const strong = document.createElement('strong');
-        strong.textContent = movie.title;
+        strong.textContent = book.title;
         const br = document.createElement('br');
         const small = document.createElement('small');
-        small.textContent = movie.desc.substring(0, 50) + '...';
+        small.textContent = book.desc.substring(0, 50) + '...';
         titleCell.appendChild(strong);
         titleCell.appendChild(br);
         titleCell.appendChild(small);
         row.appendChild(titleCell);
         
         const genreCell = document.createElement('td');
-        genreCell.textContent = Array.isArray(movie.genre) ? movie.genre.join(', ') : movie.genre;
+        genreCell.textContent = Array.isArray(book.genre) ? book.genre.join(', ') : book.genre;
         row.appendChild(genreCell);
         
         const yearCell = document.createElement('td');
-        yearCell.textContent = movie.year;
+        yearCell.textContent = book.year;
         row.appendChild(yearCell);
         
         const scoreCell = document.createElement('td');
-        scoreCell.textContent = movie.score + '/10';
+        scoreCell.textContent = book.score + '/10';
         row.appendChild(scoreCell);
         
         const actionsCell = document.createElement('td');
@@ -99,12 +99,12 @@ function displayMovies() {
         const editBtn = document.createElement('button');
         editBtn.className = 'edit-btn';
         editBtn.textContent = '✏️ Editar';
-        editBtn.onclick = function() { editMovie(movie.id); };
+        editBtn.onclick = function() { editbook(book.id); };
         
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'delete-btn';
         deleteBtn.textContent = '🗑️ Eliminar';
-        deleteBtn.onclick = function() { deleteMovie(movie.id); };
+        deleteBtn.onclick = function() { deletebook(book.id); };
         
         actionsCell.appendChild(editBtn);
         actionsCell.appendChild(deleteBtn);
@@ -115,22 +115,22 @@ function displayMovies() {
 }
 
 
-function editMovie(id) {
-    const movie = Movie.movieList.find(m => m.id === id);
-    if (!movie) return;
+function editbook(id) {
+    const book = book.bookList.find(m => m.id === id);
+    if (!book) return;
     
-    currentEditId = movie.id;
+    currentEditId = book.id;
     selectedGenres = [];
     
-    document.getElementById('movieId').value = movie.id;
-    document.getElementById('title').value = movie.title;
-    document.getElementById('desc').value = movie.desc;
-    document.getElementById('year').value = movie.year;
-    document.getElementById('score').value = movie.score;
-    document.getElementById('imageUrl').value = movie.imageUrl;
+    document.getElementById('bookId').value = book.id;
+    document.getElementById('title').value = book.title;
+    document.getElementById('desc').value = book.desc;
+    document.getElementById('year').value = book.year;
+    document.getElementById('score').value = book.score;
+    document.getElementById('imageUrl').value = book.imageUrl;
     
-    const movieGenres = Array.isArray(movie.genre) ? movie.genre : [movie.genre];
-    movieGenres.forEach(genre => {
+    const bookGenres = Array.isArray(book.genre) ? book.genre : [book.genre];
+    bookGenres.forEach(genre => {
         if (!selectedGenres.includes(genre)) {
             selectedGenres.push(genre);
         }
@@ -139,12 +139,12 @@ function editMovie(id) {
     updateGenresList();
     populateGenreSelect();
     
-    const modal = document.getElementById('movieModal');
+    const modal = document.getElementById('bookModal');
     modal.style.display = 'block';
 }
 
 function closeModal() {
-    const modal = document.getElementById('movieModal');
+    const modal = document.getElementById('bookModal');
     modal.style.display = 'none';
     selectedGenres = [];
     currentEditId = null;
@@ -240,54 +240,54 @@ function handleEditSubmit(event) {
         return;
     }
     
-    const movieIndex = Movie.movieList.findIndex(m => m.id === currentEditId);
-    if (movieIndex !== -1) {
-        Movie.movieList[movieIndex].title = title;
-        Movie.movieList[movieIndex].desc = desc;
-        Movie.movieList[movieIndex].genre = selectedGenres;
-        Movie.movieList[movieIndex].year = year;
-        Movie.movieList[movieIndex].score = score;
-        Movie.movieList[movieIndex].imageUrl = imageUrl;
+    const bookIndex = book.bookList.findIndex(m => m.id === currentEditId);
+    if (bookIndex !== -1) {
+        book.bookList[bookIndex].title = title;
+        book.bookList[bookIndex].desc = desc;
+        book.bookList[bookIndex].genre = selectedGenres;
+        book.bookList[bookIndex].year = year;
+        book.bookList[bookIndex].score = score;
+        book.bookList[bookIndex].imageUrl = imageUrl;
         
         saveToLocalStorage();
-        displayMovies();
+        displaybooks();
         closeModal();
         alert('Filme atualizado com sucesso');
     }
 }
 
-function deleteMovie(id) {
-    const movie = Movie.movieList.find(m => m.id === id);
-    if (!movie) return;
+function deletebook(id) {
+    const book = book.bookList.find(m => m.id === id);
+    if (!book) return;
     
-    if (confirm(`Tem certeza que deseja eliminar o filme "${movie.title}"?`)) {
-        const index = Movie.movieList.findIndex(m => m.id === id);
+    if (confirm(`Tem certeza que deseja eliminar o filme "${book.title}"?`)) {
+        const index = book.bookList.findIndex(m => m.id === id);
         if (index !== -1) {
-            Movie.movieList.splice(index, 1);
+            book.bookList.splice(index, 1);
             saveToLocalStorage();
-            displayMovies();
+            displaybooks();
             alert('Filme eliminado com sucesso');
         }
     }
 }
 
 function saveToLocalStorage() {
-    localStorage.setItem('movieList', JSON.stringify(Movie.movieList));
+    localStorage.setItem('bookList', JSON.stringify(book.bookList));
     console.log('Filmes salvos no localStorage');
 }
 
 function loadFromLocalStorage() {
-    const savedMovies = localStorage.getItem('movieList');
-    if (savedMovies) {
-        const moviesData = JSON.parse(savedMovies);
-        Movie.movieList = moviesData.map(data => {
-            const movie = new Movie(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
-            movie.id = data.id;
-            return movie;
+    const savedbooks = localStorage.getItem('bookList');
+    if (savedbooks) {
+        const booksData = JSON.parse(savedbooks);
+        book.bookList = booksData.map(data => {
+            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            book.id = data.id;
+            return book;
         });
-        if (Movie.movieList.length > 0) {
-            const maxId = Math.max(...Movie.movieList.map(m => m.id));
-            Movie.counter = maxId + 1;
+        if (book.bookList.length > 0) {
+            const maxId = Math.max(...book.bookList.map(m => m.id));
+            book.counter = maxId + 1;
         }
         console.log('Filmes carregados do localStorage');
     }

@@ -22,35 +22,35 @@ function arrangeDisplay(){
             title.textContent = genre;
             newCategory.appendChild(title);
             const newGrid = document.createElement('div');
-            newGrid.className = 'movies-grid';
+            newGrid.className = 'books-grid';
             newCategory.appendChild(newGrid);
             container.appendChild(newCategory);
-            listMovieUnderGenre(newGrid, genre);
+            listbookUnderGenre(newGrid, genre);
     })
 }
 
-function listMovieUnderGenre(parent, genre){
-    Movie.movieList.forEach(movie => {
-        movie.genre.forEach(movieGenre => {
-            if (movieGenre === genre){              
-                const newMovie = document.createElement('div');
-                newMovie.className = 'movie-card';
+function listbookUnderGenre(parent, genre){
+    book.bookList.forEach(book => {
+        book.genre.forEach(bookGenre => {
+            if (bookGenre === genre){              
+                const newbook = document.createElement('div');
+                newbook.className = 'book-card';
                 
-                const movieImage = document.createElement('img');
-                movieImage.src = movie.imageUrl;
-                movieImage.alt = 'Movie Cover';
-                movieImage.title = 'Movie Cover';
+                const bookImage = document.createElement('img');
+                bookImage.src = book.imageUrl;
+                bookImage.alt = 'book Cover';
+                bookImage.title = 'book Cover';
                 
-                const movieSpan = document.createElement('span');
-                movieSpan.textContent = movie.title;
+                const bookSpan = document.createElement('span');
+                bookSpan.textContent = book.title;
                 
-                newMovie.appendChild(movieImage);
-                newMovie.appendChild(movieSpan);
-                newMovie.addEventListener('click', () => {
-                        window.location.href = `moviedetails.html?id=${movie.id}`;
+                newbook.appendChild(bookImage);
+                newbook.appendChild(bookSpan);
+                newbook.addEventListener('click', () => {
+                        window.location.href = `bookdetails.html?id=${book.id}`;
                            });
-                newMovie.style.cursor = 'pointer';
-                parent.appendChild(newMovie);
+                newbook.style.cursor = 'pointer';
+                parent.appendChild(newbook);
             }  
         });
     });
@@ -58,17 +58,17 @@ function listMovieUnderGenre(parent, genre){
 
 
 function loadFromLocalStorage() {
-    const savedMovies = localStorage.getItem('movieList');
-    if (savedMovies) {
-        const moviesData = JSON.parse(savedMovies);
-        Movie.movieList = moviesData.map(data => {
-            const movie = new Movie(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
-            movie.id = data.id;
-            return movie;
+    const savedbooks = localStorage.getItem('bookList');
+    if (savedbooks) {
+        const booksData = JSON.parse(savedbooks);
+        book.bookList = booksData.map(data => {
+            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            book.id = data.id;
+            return book;
         });
-        if (Movie.movieList.length > 0) {
-            const maxId = Math.max(...Movie.movieList.map(m => m.id));
-            Movie.counter = maxId + 1;
+        if (book.bookList.length > 0) {
+            const maxId = Math.max(...book.bookList.map(m => m.id));
+            book.counter = maxId + 1;
         }
         console.log('Filmes carregados do localStorage');
     }

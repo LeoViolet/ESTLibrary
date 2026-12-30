@@ -43,7 +43,7 @@ function addNewGenreToList() {
 }
 
 function displayGenres() {
-    const tbody = document.querySelector('.movies-table tbody');
+    const tbody = document.querySelector('.books-table tbody');
     if (!tbody) return;
     
     while (tbody.firstChild) {
@@ -56,9 +56,9 @@ function displayGenres() {
         genreCount[genre] = 0;
     });
     
-    if (typeof Movie !== 'undefined' && Movie.movieList) {
-        Movie.movieList.forEach(movie => {
-            const genres = Array.isArray(movie.genre) ? movie.genre : [movie.genre];
+    if (typeof book !== 'undefined' && book.bookList) {
+        book.bookList.forEach(book => {
+            const genres = Array.isArray(book.genre) ? book.genre : [book.genre];
             genres.forEach(genre => {
                 if (genreCount[genre] !== undefined) {
                     genreCount[genre]++;

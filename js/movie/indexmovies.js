@@ -5,49 +5,49 @@ document.addEventListener('DOMContentLoaded', () =>{
 })
 
 function addHero(){
-    const movie = Movie.movieList[Movie.movieList.length-1];
+    const book = book.bookList[book.bookList.length-1];
     const h1 = document.getElementById('hero-title');
     const info = document.getElementById('info');
     info.addEventListener('click', () => {
-        window.location.href = `moviedetails.html?id=${movie.id}`;
+        window.location.href = `bookdetails.html?id=${book.id}`;
     });
-    h1.textContent = movie.title;
+    h1.textContent = book.title;
     const img = document.getElementById('hero-bg');
-    img.style.backgroundImage = `url('${movie.imageUrl}')`;
+    img.style.backgroundImage = `url('${book.imageUrl}')`;
 }
 
 function addRecent(){
     const recently = document.getElementById('recently');
-    for (let i = Movie.movieList.length-1; i >= 0; i--) {
+    for (let i = book.bookList.length-1; i >= 0; i--) {
         const div = document.createElement('div');
-        div.className = 'movie-card'
+        div.className = 'book-card'
         recently.appendChild(div);
-        const movie = Movie.movieList[i];
+        const book = book.bookList[i];
         const span = document.createElement('span');
-        span.textContent = movie.title;
+        span.textContent = book.title;
         div.appendChild(span);
         const img = document.createElement('img');
-        img.src = movie.imageUrl;
-        img.alt = 'Movie';
+        img.src = book.imageUrl;
+        img.alt = 'book';
         div.appendChild(img);
         div.addEventListener('click', () => {
-            window.location.href = `moviedetails.html?id=${movie.id}`;
+            window.location.href = `bookdetails.html?id=${book.id}`;
         });
     }
 }
 
 function loadFromLocalStorage() {
-    const savedMovies = localStorage.getItem('movieList');
-    if (savedMovies) {
-        const moviesData = JSON.parse(savedMovies);
-        Movie.movieList = moviesData.map(data => {
-            const movie = new Movie(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
-            movie.id = data.id;
-            return movie;
+    const savedbooks = localStorage.getItem('bookList');
+    if (savedbooks) {
+        const booksData = JSON.parse(savedbooks);
+        book.bookList = booksData.map(data => {
+            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            book.id = data.id;
+            return book;
         });
-        if (Movie.movieList.length > 0) {
-            const maxId = Math.max(...Movie.movieList.map(m => m.id));
-            Movie.counter = maxId + 1;
+        if (book.bookList.length > 0) {
+            const maxId = Math.max(...book.bookList.map(m => m.id));
+            book.counter = maxId + 1;
         }
         console.log('Filmes carregados do localStorage');
     }
