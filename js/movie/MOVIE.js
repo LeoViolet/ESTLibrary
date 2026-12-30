@@ -2,19 +2,21 @@ class book {
     static counter = 0;
     static bookList = [];
 
-    constructor(title, desc, genre, year, score, imageUrl) {
+    constructor(title, synopsis, author, isbn, genre, year, pages, imageUrl) {
         const tituloExiste = book.bookList.some(book => 
               book.title.toLowerCase() === title.toLowerCase());
         
         if (tituloExiste)
-            throw new Error(`Filme "${title}" já existe!`);
+            throw new Error(`Livro "${title}" já existe!`);
         
         this.id = book.counter;
         this.title = title;
-        this.desc = desc;
+        this.synopsis = synopsis;
+        this.isbn = isbn;
+        this.author = Array.isArray(author) ? author : [author];
         this.genre = Array.isArray(genre) ? genre : [genre];
         this.year = year;
-        this.score = score;
+        this.pages = pages;
         this.imageUrl = imageUrl;
         book.counter++;
         book.bookList.push(this); 

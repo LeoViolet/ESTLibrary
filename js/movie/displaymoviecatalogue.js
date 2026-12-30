@@ -62,7 +62,7 @@ function loadFromLocalStorage() {
     if (savedbooks) {
         const booksData = JSON.parse(savedbooks);
         book.bookList = booksData.map(data => {
-            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            const book = new book(data.title, data.synopsis, data.author, data.isbn, data.genre, data.year, data.pages, data.imageUrl);
             book.id = data.id;
             return book;
         });

@@ -76,7 +76,7 @@ function displaybooks() {
         strong.textContent = book.title;
         const br = document.createElement('br');
         const small = document.createElement('small');
-        small.textContent = book.desc.substring(0, 50) + '...';
+        small.textContent = book.synopsis.substring(0, 50) + '...';
         titleCell.appendChild(strong);
         titleCell.appendChild(br);
         titleCell.appendChild(small);
@@ -90,9 +90,9 @@ function displaybooks() {
         yearCell.textContent = book.year;
         row.appendChild(yearCell);
         
-        const scoreCell = document.createElement('td');
-        scoreCell.textContent = book.score + '/10';
-        row.appendChild(scoreCell);
+        const pagesCell = document.createElement('td');
+        pagesCell.textContent = book.pages + '/10';
+        row.appendChild(pagesCell);
         
         const actionsCell = document.createElement('td');
         
@@ -124,9 +124,9 @@ function editbook(id) {
     
     document.getElementById('bookId').value = book.id;
     document.getElementById('title').value = book.title;
-    document.getElementById('desc').value = book.desc;
+    document.getElementById('synopsis').value = book.synopsis;
     document.getElementById('year').value = book.year;
-    document.getElementById('score').value = book.score;
+    document.getElementById('pages').value = book.pages;
     document.getElementById('imageUrl').value = book.imageUrl;
     
     const bookGenres = Array.isArray(book.genre) ? book.genre : [book.genre];
@@ -230,9 +230,9 @@ function handleEditSubmit(event) {
     event.preventDefault();
     
     const title = document.getElementById('title').value.trim();
-    const desc = document.getElementById('desc').value.trim();
+    const synopsis = document.getElementById('synopsis').value.trim();
     const year = parseInt(document.getElementById('year').value);
-    const score = parseFloat(document.getElementById('score').value);
+    const pages = parseFloat(document.getElementById('pages').value);
     const imageUrl = document.getElementById('imageUrl').value.trim();
     
     if (selectedGenres.length === 0) {
@@ -243,10 +243,10 @@ function handleEditSubmit(event) {
     const bookIndex = book.bookList.findIndex(m => m.id === currentEditId);
     if (bookIndex !== -1) {
         book.bookList[bookIndex].title = title;
-        book.bookList[bookIndex].desc = desc;
+        book.bookList[bookIndex].synopsis = synopsis;
         book.bookList[bookIndex].genre = selectedGenres;
         book.bookList[bookIndex].year = year;
-        book.bookList[bookIndex].score = score;
+        book.bookList[bookIndex].pages = pages;
         book.bookList[bookIndex].imageUrl = imageUrl;
         
         saveToLocalStorage();
@@ -281,7 +281,7 @@ function loadFromLocalStorage() {
     if (savedbooks) {
         const booksData = JSON.parse(savedbooks);
         book.bookList = booksData.map(data => {
-            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            const book = new book(data.title, data.synopsis, data.genre, data.year, data.pages, data.imageUrl);
             book.id = data.id;
             return book;
         });

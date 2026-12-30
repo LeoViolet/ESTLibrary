@@ -10,16 +10,16 @@ document.addEventListener('DOMContentLoaded', () => {
         let title = document.getElementById('title');
         let rating = document.getElementById('rating');
         let year = document.getElementById('year');
-        let desc = document.getElementById('desc');
+        let synopsis = document.getElementById('synopsis');
         let genresContainer = document.getElementById('genres');
         
         img.src = book.imageUrl;
         title.textContent = book.title;
-        rating.textContent = book.score + "/10";
+        rating.textContent = book.pages + "/10";
         year.textContent = book.year;
         
-        if (desc) {
-            desc.innerHTML = '<h2>Descrição</h2><p>' + book.desc + '</p>';
+        if (synopsis) {
+            synopsis.innerHTML = '<h2>synopsisrição</h2><p>' + book.synopsis + '</p>';
         }
         
         if (genresContainer && book.genre && Array.isArray(book.genre)) {
@@ -118,7 +118,7 @@ function toggleFavorite(book) {
             id: book.id,
             title: book.title,
             imageUrl: book.imageUrl,
-            score: book.score,
+            pages: book.pages,
             year: book.year,
             genre: book.genre
         });
@@ -189,7 +189,7 @@ function loadFromLocalStorage() {
     if (savedbooks) {
         const booksData = JSON.parse(savedbooks);
         book.bookList = booksData.map(data => {
-            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            const book = new book(data.title, data.synopsis, data.genre, data.year, data.pages, data.imageUrl);
             book.id = data.id;
             return book;
         });

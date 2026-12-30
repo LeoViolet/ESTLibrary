@@ -129,7 +129,7 @@ function handleSubmit(event) {
     event.preventDefault();
     
     const title = document.getElementById('bookName').value.trim();
-    const desc = document.getElementById('desc').value.trim();
+    const synopsis = document.getElementById('synopsis').value.trim();
     
     if (selectedGenres.length === 0) {
         alert('Por favor, adicione pelo menos um género!');
@@ -137,11 +137,11 @@ function handleSubmit(event) {
     }
     
     const year = parseInt(document.getElementById('release').value);
-    const score = parseFloat(document.getElementById('rating').value);
+    const pages = parseFloat(document.getElementById('rating').value);
     const imageUrl = document.getElementById('image').value.trim();
     
     try {
-        const newbook = new book(title, desc, selectedGenres, year, score, imageUrl);
+        const newbook = new book(title, synopsis, selectedGenres, year, pages, imageUrl);
         saveToLocalStorage();
         alert(`✅ Filme "${title}" adicionado com ${selectedGenres.length} género(s)!`);
         
@@ -168,7 +168,7 @@ function loadFromLocalStorage() {
         const booksData = JSON.parse(savedbooks);
         
         book.bookList = booksData.map(data => {
-            const book = new book(data.title, data.desc, data.genre, data.year, data.score, data.imageUrl);
+            const book = new book(data.title, data.synopsis, data.author, data.isbn, data.genre, data.year, data.pages, data.imageUrl);
             book.id = data.id;
             return book;
         });
